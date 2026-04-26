@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insomnia Killer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Stars background -->
+  <div class="stars-layer" id="stars-layer"></div>
+
+  <!-- Midnight overlay -->
+  <div id="midnight-overlay">
+    <div class="midnight-msg">🌙 It's Midnight</div>
+    <div class="midnight-sub">Time to put your screen down and rest...</div>
+  </div>
+
+  <!-- Live Clock Strip -->
+  <div class="clock-strip">
+    🕐 <span id="live-clock">--:--:--</span>
+    &nbsp;|&nbsp;
+    <span id="sleep-tip">Sweet dreams await you.</span>
+    &nbsp;|&nbsp;
+    🖥️ Screen time: <span id="screen-time-strip">00:00:00</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-moon">🌙</span> Insomnia Killer
+      </a>
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+        <button class="nav-btn" onclick="showPage('dashboard', this)">Dashboard</button>
+        <button class="nav-btn" onclick="showPage('report', this)">Report</button>
+        <button class="nav-btn" onclick="showPage('awareness', this)">Awareness</button>
+        <div class="nav-report-pill" id="nav-report-pill" onclick="showPage('report', document.querySelectorAll('.nav-btn')[2])" title="View your weekly report">
+          <div class="banner-dot"></div>
+          <span id="nav-report-label">Avg 4.0h · View Report</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <div class="page active" id="page-home">
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Your nights deserve <em>real rest</em></h1>
+        <p>Insomnia Killer tracks your screen time, visualises your weekly habits day by day, and generates a personalised sleep health report — so you can finally understand and fix your sleep.</p>
+        <button class="hero-cta" onclick="showPage('dashboard', document.querySelectorAll('.nav-btn')[1])">
+          Open Dashboard →
+        </button>
+      </div>
+      <div class="hero-visual">
+        <svg class="sleep-illustration" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="170" cy="130" r="88" fill="url(#moonGrad)" opacity="0.9"/>
+          <circle cx="210" cy="100" r="65" fill="url(#bgGrad)" opacity="0.92"/>
+          <circle cx="60"  cy="60"  r="5"   fill="#fff" opacity="0.8"/>
+          <circle cx="290" cy="50"  r="3.5" fill="#fff" opacity="0.6"/>
+          <circle cx="310" cy="180" r="4"   fill="#fff" opacity="0.7"/>
+          <circle cx="30"  cy="200" r="3"   fill="#fff" opacity="0.5"/>
+          <circle cx="80"  cy="270" r="4.5" fill="#fff" opacity="0.6"/>
+          <circle cx="265" cy="270" r="3"   fill="#fff" opacity="0.5"/>
+          <text x="235" y="88"  font-family="Georgia,serif" font-size="22" fill="white" opacity="0.9"  font-weight="bold">z</text>
+          <text x="256" y="68"  font-family="Georgia,serif" font-size="28" fill="white" opacity="0.75" font-weight="bold">z</text>
+          <text x="280" y="44"  font-family="Georgia,serif" font-size="34" fill="white" opacity="0.55" font-weight="bold">z</text>
+          <circle cx="148" cy="118" r="12" fill="white" opacity="0.12"/>
+          <circle cx="165" cy="148" r="8"  fill="white" opacity="0.08"/>
+          <circle cx="140" cy="150" r="5"  fill="white" opacity="0.1"/>
+          <rect x="60" y="240" width="220" height="70" rx="35" fill="url(#pillowGrad)" opacity="0.9"/>
+          <ellipse cx="130" cy="242" rx="50" ry="12" fill="white" opacity="0.15"/>
+          <circle cx="170" cy="232" r="38" fill="url(#faceGrad)"/>
+          <path d="M154 228 Q158 224 162 228" stroke="#a0103a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M178 228 Q182 224 186 228" stroke="#a0103a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M162 238 Q170 244 178 238" stroke="#a0103a" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M44 130 L48 120 L52 130 L48 140Z" fill="#ffaacc" opacity="0.7"/>
+          <path d="M280 130 L284 120 L288 130 L284 140Z" fill="#ffaacc" opacity="0.6"/>
+          <defs>
+            <radialGradient id="moonGrad" cx="40%" cy="40%">
+              <stop offset="0%"   stop-color="#ffcce8"/>
+              <stop offset="100%" stop-color="#e0448a"/>
+            </radialGradient>
+            <radialGradient id="bgGrad" cx="40%" cy="40%">
+              <stop offset="0%"   stop-color="#ffb3d1"/>
+              <stop offset="100%" stop-color="#f7a8d0"/>
+            </radialGradient>
+            <linearGradient id="pillowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#ffb3d1"/>
+              <stop offset="100%" stop-color="#e0448a" stop-opacity="0.7"/>
+            </linearGradient>
+            <radialGradient id="faceGrad" cx="50%" cy="50%">
+              <stop offset="0%"   stop-color="#ffe0f0"/>
+              <stop offset="100%" stop-color="#ffb3d1"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Guidelines Cards -->
+    <div class="guidelines">
+      <h2 class="section-title">How to use <span>Insomnia Killer</span></h2>
+      <div class="cards-grid">
+        <div class="card">
+          <span class="card-icon">🎨</span>
+          <h3>Watch the Color</h3>
+          <p>The page starts pink. As midnight approaches it shifts to deep blue — a visual cue your body understands.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📊</span>
+          <h3>Check the Dashboard</h3>
+          <p>Live clock, midnight shift meter, and your real-time screen time counter — all in one place.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📈</span>
+          <h3>Weekly Charts</h3>
+          <p>The Report page shows a bar chart and line graph of your screen time — Monday through Sunday.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📋</span>
+          <h3>Generate Report</h3>
+          <p>Click "Generate Report" for a personalised verdict on your weekly sleep cycle — good, average, or needs work.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⏰</span>
+          <h3>Midnight Alarm</h3>
+          <p>At exactly 12:00 AM a full-screen animation reminds you: screens off, sleep now.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">💤</span>
+          <h3>Sleep Better</h3>
+          <p>Consistent use builds self-awareness. Visual cues train your brain to wind down each night.</p>
+        </div>
+      </div>
+    </div>
+    <footer>© 2025 Insomnia Killer · Crafted with care for better sleep 🌙</footer>
+  </div>
+
+  <!-- ===================== DASHBOARD PAGE ===================== -->
+  <div class="page" id="page-dashboard">
+    <div class="dashboard">
+      <h2 class="section-title">Sleep <span>Dashboard</span></h2>
+      <p class="dash-subtitle">Live monitoring — your screen shifts tone as the night deepens.</p>
+
+      <!-- Quick Report Link -->
+      <div class="dash-report-link" onclick="showPage('report', document.querySelectorAll('.nav-btn')[2])">
+        <div class="dash-report-left">
+          <div class="banner-dot" id="dash-banner-dot"></div>
+          <div>
+            <strong id="dash-banner-title">Weekly Sleep Report</strong>
+            <p id="dash-banner-desc">Tap to view your charts &amp; sleep verdict.</p>
+          </div>
+        </div>
+        <span class="banner-arrow">→</span>
+      </div>
+
+      <!-- Screen Time Counter -->
+      <div class="screen-time-card">
+        <div class="st-icon">🖥️</div>
+        <div class="st-info">
+          <p class="st-label">Screen Time This Session</p>
+          <p class="st-value" id="screen-time-big">00:00:00</p>
+          <p class="st-sub" id="screen-time-warning">Keep it under 2 hours for healthy sleep.</p>
+        </div>
+        <div class="st-ring-wrap">
+          <svg viewBox="0 0 80 80" class="st-ring">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="8"/>
+            <circle cx="40" cy="40" r="34" fill="none" stroke="var(--accent)" stroke-width="8"
+              stroke-dasharray="213.6" stroke-dashoffset="213.6"
+              stroke-linecap="round" transform="rotate(-90 40 40)"
+              id="st-ring-fill" style="transition: stroke-dashoffset 1s ease, stroke var(--transition-speed) ease"/>
+          </svg>
+          <span class="st-ring-pct" id="st-ring-pct">0%</span>
+        </div>
+      </div>
+
+      <div class="dash-clock-wrap">
+        <div class="clock-glow"></div>
+        <div class="big-clock" id="big-clock">00:00:00</div>
+        <div class="dash-date" id="dash-date">—</div>
+      </div>
+
+      <div class="status-badge" id="status-badge">🌸 Day Mode — You're fine to be online</div>
+
+      <div class="color-meter">
+        <h3>🌗 Midnight Shift Meter</h3>
+        <div class="meter-bar-wrap">
+          <div id="meter-fill" style="width:0%"></div>
+        </div>
+        <div class="meter-labels">
+          <span>🌸 Pink (Daytime)</span>
+          <span>🌙 Midnight Blue</span>
+        </div>
+        <p style="font-size:0.82rem;opacity:0.65;margin-top:0.8rem;display:block;text-align:center;" id="meter-label">
+          Meter fills from 10 PM → 12 AM
+        </p>
+      </div>
+
+      <div class="swatch-row">
+        <div class="swatch-item">
+          <div class="swatch-circle pink"></div>
+          <p class="swatch-label">Day Pink</p>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-circle dusk"></div>
+          <p class="swatch-label">10PM Dusk</p>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-circle blue"></div>
+          <p class="swatch-label">Midnight Blue</p>
+        </div>
+      </div>
+    </div>
+    <footer>© 2025 Insomnia Killer · Crafted with care for better sleep 🌙</footer>
+  </div>
+
+  <!-- ===================== REPORT PAGE ===================== -->
+  <div class="page" id="page-report">
+    <div class="report-page">
+      <h2 class="section-title">Weekly <span>Sleep Report</span></h2>
+      <p class="dash-subtitle">Screen time per day — bar chart &amp; trend line — plus your full sleep health verdict.</p>
+
+      <!-- Chart Toggle -->
+      <div class="chart-toggle">
+        <button class="toggle-btn active" id="btn-bar"  onclick="switchChart('bar')">📊 Bar Chart</button>
+        <button class="toggle-btn"        id="btn-line" onclick="switchChart('line')">📈 Line Graph</button>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="chart-container" id="chart-bar">
+        <div class="chart-title">Screen Time by Day (hours)</div>
+        <div class="bar-chart-wrap">
+          <div class="bar-y-axis" id="bar-y-axis"></div>
+          <div class="bar-chart" id="bar-chart-render"></div>
+        </div>
+        <div class="chart-x-labels" id="bar-x-labels"></div>
+      </div>
+
+      <!-- Line Graph -->
+      <div class="chart-container hidden" id="chart-line">
+        <div class="chart-title">Screen Time Trend (hours)</div>
+        <svg class="line-chart-svg" id="line-chart-svg" viewBox="0 0 700 260" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row" id="stats-row"></div>
+
+      <!-- Generate Report Button -->
+      <div style="text-align:center; margin: 2.5rem 0 1rem;">
+        <button class="generate-btn" onclick="generateReport()">📋 Generate Sleep Report</button>
+      </div>
+
+      <!-- Report Result -->
+      <div class="report-result hidden" id="report-result"></div>
+
+    </div>
+    <footer>© 2025 Insomnia Killer · Crafted with care for better sleep 🌙</footer>
+  </div>
+
+  <!-- ===================== AWARENESS PAGE ===================== -->
+  <div class="page" id="page-awareness">
+    <div class="awareness">
+      <div class="awareness-hero">
+        <h2 class="section-title">Why Late Nights <span>Hurt You</span></h2>
+        <p>Understanding the science behind sleep deprivation and screen time is the first step toward lasting change.</p>
+      </div>
+      <div class="two-col">
+        <div class="info-block">
+          <h3>😴 Causes of Sleeping Late</h3>
+          <ul>
+            <li>Scrolling social media creates a dopamine loop that suppresses your brain's natural tiredness signals.</li>
+            <li>Blue light from screens suppresses melatonin production by up to 50%, delaying sleep onset significantly.</li>
+            <li>Fear of missing out (FOMO) keeps you refreshing feeds even when your body is exhausted.</li>
+            <li>Binge-watching auto-plays the next episode before your conscious mind can decide to stop.</li>
+            <li>Irregular schedules throw off your circadian rhythm, making early sleep feel unnatural.</li>
+            <li>Stress and anxiety cause mental hyperactivity — screens become an escape that prolongs wakefulness.</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>📱 Effects of Over Screen Time</h3>
+          <ul>
+            <li>Chronic exposure disrupts REM sleep, reducing memory consolidation and cognitive function.</li>
+            <li>Eye strain and headaches make it harder to physically relax at night.</li>
+            <li>Elevated cortisol from late-night stimulation raises blood pressure and anxiety levels.</li>
+            <li>Impaired immune function — sleep below 7 hours triples risk of common infections.</li>
+            <li>Emotional dysregulation increases; irritability and mood swings become the new normal.</li>
+            <li>Long-term screen addiction rewires reward circuits, making real-world enjoyment less satisfying.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two-col" style="margin-top:2rem;">
+        <div class="info-block">
+          <h3>🧠 Mental Health Impact</h3>
+          <ul>
+            <li>Sleep deprivation is strongly linked to heightened rates of depression and anxiety disorders.</li>
+            <li>Reduced slow-wave sleep impairs emotional memory processing, increasing trauma sensitivity.</li>
+            <li>Social comparison on late-night scrolling correlates with lowered self-esteem.</li>
+            <li>Decision-making and impulse control worsen with fewer than 6 hours of sleep.</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>💊 Physical Health Consequences</h3>
+          <ul>
+            <li>Chronic sleep loss is associated with increased risk of type 2 diabetes and obesity.</li>
+            <li>Cardiovascular risk rises sharply — irregular sleep patterns strain heart rhythm.</li>
+            <li>Growth hormone secretion peaks during deep sleep; late nights suppress it.</li>
+            <li>Skin regeneration slows, aging appears accelerated with consistent late nights.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box">
+        <h3>✨ Your 3-Step Sleep Reset</h3>
+        <p>Stop screens 45 minutes before bedtime · Keep your phone across the room · Set a consistent alarm — even on weekends.</p>
+      </div>
+    </div>
+    <footer>© 2025 Insomnia Killer · Crafted with care for better sleep 🌙</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
